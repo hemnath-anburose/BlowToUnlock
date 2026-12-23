@@ -30,6 +30,26 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      
+      - name: Fix Java and Kotlin compatibility
+        working-directory: extracted/Blow2Unlock-compat
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              "    compileSdk = 35",
+              """    compileSdk = 35
+
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }"""
+          )
+          p.write_text(s)
+          PY
+
       - name: Build APK
         working-directory: extracted/Blow2Unlock-compat
         run: gradle --no-daemon assembleDebug
