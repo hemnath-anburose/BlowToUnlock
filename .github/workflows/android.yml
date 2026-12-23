@@ -16,8 +16,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract V3 project
-        run: unzip -q Blow2Unlock-v3-real-unlock-event-listener.zip -d extracted
+      - name: Extract V4 project
+        run: unzip -q Blow2Unlock-v4-foreground-event-listener.zip -d extracted
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -31,13 +31,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        working-directory: extracted/Blow2Unlock-compat
+        working-directory: extracted/Blow2Unlock-v4
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Blow2Unlock-v3-real-event-listener
-          path: extracted/Blow2Unlock-compat/app/build/outputs/apk/debug/app-debug.apk
+          name: Blow2Unlock-v4-foreground-listener
+          path: extracted/Blow2Unlock-v4/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
